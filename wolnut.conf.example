@@ -1,0 +1,42 @@
+# wolnut configuration for the OpenWRT / BusyBox edition.
+# Copy to /etc/wolnut.conf and edit. This file is sourced by wolnut.sh, so it
+# is plain shell: KEY="value", no spaces around '='.
+
+# UPS to monitor. Passed verbatim to `upsc` (e.g. "ups@localhost" or
+# "myups@192.168.1.5"). See `upsc -l` on your NUT server for the name.
+UPS="ups@localhost"
+
+# Optional NUT credentials. Leave empty if your NUT server needs no auth.
+# When set, they are exported as USERNAME/PASSWORD for `upsc` (as the original does).
+NUT_USERNAME=""
+NUT_PASSWORD=""
+
+# Timing (seconds).
+POLL_INTERVAL=10          # between checks on AC power (forced to 2 while on battery)
+RESTORE_DELAY_SEC=30      # wait this long after power returns before waking clients
+MIN_BATTERY_PERCENT=20    # require battery >= this percent before waking
+CLIENT_TIMEOUT_SEC=360    # stop trying to wake a client after this long
+REATTEMPT_DELAY=30        # minimum seconds between WOL retries for one client
+
+# Logging: DEBUG | INFO | WARN | ERROR. WARN/ERROR are also sent to syslog
+# (view with `logread -e wolnut`).
+LOG_LEVEL=INFO
+
+# State file. /tmp is tmpfs => zero flash wear but lost on reboot. Point this at
+# persistent storage (e.g. /etc/wolnut.state) if you want resume across reboots;
+# writes only happen when state actually changes, so flash wear stays minimal.
+STATE_FILE=/tmp/wolnut.state
+
+# Wake-on-LAN. WOL_IFACE is the LAN interface used by etherwake-style tools.
+# Leave WOL_TOOL empty to auto-detect (etherwake/ether-wake/owut/wol/wakeonlan),
+# or set it explicitly.
+WOL_IFACE=br-lan
+WOL_TOOL=""
+
+# Clients to wake, one per line as:  name|host|mac
+# - host: IP (preferred) or hostname used for ping checks.
+# - mac:  aa:bb:cc:dd:ee:ff, or the literal "auto" to resolve via ARP at startup.
+CLIENTS="
+nas|192.168.1.10|38:f7:cd:c5:87:6b
+proxmox|192.168.1.20|auto
+"

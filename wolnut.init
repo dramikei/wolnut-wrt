@@ -1,0 +1,23 @@
+#!/bin/sh /etc/rc.common
+# procd init script for wolnut (OpenWRT). Install as /etc/init.d/wolnut.
+
+USE_PROCD=1
+START=95
+STOP=10
+
+PROG=/usr/bin/wolnut.sh
+CONF=/etc/wolnut.conf
+
+start_service() {
+    procd_open_instance wolnut
+    procd_set_param command "$PROG" -c "$CONF"
+    procd_set_param respawn         # restart if it dies
+    procd_set_param stdout 1        # capture stdout to logd
+    procd_set_param stderr 1        # capture stderr to logd
+    procd_set_param file "$CONF"    # reload when the config file changes
+    procd_close_instance
+}
+
+reload_service() {
+    restart
+}
