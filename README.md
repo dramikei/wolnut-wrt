@@ -64,6 +64,13 @@ with zero flash writes, but is cleared on reboot. Point `STATE_FILE` at
 persistent storage if you want resume-across-reboot; writes only happen when the
 tracked state actually changes, so flash wear stays minimal either way.
 
+## Screenshots
+
+> $ logread -e wolnut
+
+<img width="1341" height="577" alt="Screenshot 2026-06-09 at 4 22 04 PM" src="https://github.com/user-attachments/assets/26b61a46-5a77-477c-9c99-1c11dfe2291a" />
+
+
 ## How it behaves
 
 1. Poll `upsc` for `ups.status` and `battery.charge`.
@@ -88,4 +95,4 @@ tracked state actually changes, so flash wear stays minimal either way.
 
 ## Credits
 
-@hardwarehaven For creating a solid solution taking care of all the edge-cases.
+[@hardwarehaven](https://github.com/hardwarehaven) For creating a solid solution taking care of all the edge-cases.
